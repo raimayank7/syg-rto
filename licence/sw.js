@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-licence-5010c6a73a', SHELL = ["/licence/assets/site.css?v=403176beac", "/licence/assets/site.js?v=38b96724e9", "/licence/icons/logo-light.webp", "/licence/icons/logo-dark.webp"];
+const CACHE = 'syg-m-licence-75c362940e', SHELL = ["/licence/assets/site.css?v=9cff45ef36", "/licence/assets/site.js?v=38b96724e9", "/licence/icons/logo-light.webp", "/licence/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-licence-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
